@@ -10,3 +10,5 @@ BuildTest/
 BuildTest (2).zip
 BuildTest.7z
 buildTest.zip
+__pycache__/
+*.pyc

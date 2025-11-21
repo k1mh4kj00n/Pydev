@@ -1,24 +1,33 @@
 app/
 ├─ main.py                    # 진입점 (QApplication 만들고 메인 윈도우 실행)
 ├─ core/
-│   ├─ enums.py               # ZeroBasedEnum, ColNum 등 공통 enum
-│   ├─ columns.py             # ColumnSpec, COLUMN_SPECS 등 "컬럼 인터페이스"
-│   ├─ patterns/
-│   │   ├─ memento.py         # TableMemento
-│   │   ├─ command.py         # Command, InsertStepCommand, DeleteStepBlockCommand, PasteStepCommand
-│   │   └─ initializer.py     # StepTableInitializer, NewProcedureInitializer, FileLoadInitializer
+│   ├─ enums.py               # ColNum 등 공통 enum
+│   ├─ columns.py             # ColumnSpec, COLUMN_SPECS 등 컬럼 인터페이스
+│   └─ patterns/
+│       ├─ memento.py         # TableMemento
+│       ├─ command.py         # Command, InsertStepCommand, DeleteStepBlockCommand, PasteStepCommand
+│       └─ initializer.py     # StepTableInitializer, NewProcedureInitializer, FileLoadInitializer
 ├─ model/
 │   ├─ procedure.py           # Step, Type, Mode, Condition, Report 등 도메인 로직
-│   ├─ file_io.py             # file.load_full_excel, save_full_excel 등 I/O
-│   └─ eis.py                 # (선택) EIS 관련 데이터 구조/헬퍼 따로 뺄 수 있음
+│   ├─ procedure_copy.py      # 예비/레거시 모델
+│   └─ file.py                # load/save Excel I/O
 ├─ view/
-│   ├─ ui_BuildTestTableWidget.py  # Qt Designer → pyside6-uic 로 생성된 UI 코드
-│   ├─ main_window.py         # MainWindow(QMainWindow) 구현, EIS창 열기, 메뉴 등
+│   ├─ BuildTestMainWindow_ui.py
+│   ├─ BuildTestTableWidget_ui.py
+│   ├─ ui_BuildTestMainWindow.py
+│   ├─ ui_BuildTestTableWidget.py
+│   ├─ ui_EISset_Widget.py
 │   └─ dialogs/
 │       └─ eis_dialog.py      # EIS 설정 다이얼로그
 ├─ widgets/
-│   ├─ table_widget.py        # 지금 만든 TableWidget 클래스
-│   └─ __init__.py
+│   └─ table_widget.py        # TableWidget 구현
 └─ resources/
     ├─ icons/                 # 아이콘 파일들
-    └─ qss/                   # 스타일시트 등 (필요하면)
+    ├─ qss/                   # 스타일시트 등 (필요하면)
+    └─ resources_rc.py
+
+개발 지침
+- 기존 호출 구조를 먼저 파악하고 기능 변경 시 최대한 재사용한다.
+- 정말 필요한 경우에만 새 함수를 추가한다.
+- Step 번호(0열)는 내부 관리값이므로 복사/붙여넣기 대상에서 제외한다.
+- 복사/붙여넣기 전 체크리스트를 검토하고 진행한다.
